@@ -1,0 +1,19 @@
+R_DEF: Internal format may change without notice
+local
+color black
+color purple_500
+color purple_700
+color teal_200
+color teal_700
+color white
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+id btn_start_read
+id btn_stop_read
+id tv_card_number
+id tv_card_status
+layout activity_main
+mipmap ic_launcher
+mipmap ic_launcher_round
+mipmap icon_wifi
+style Theme.MaterialComponents.DayNight.NoActionBar

@@ -1,0 +1,82 @@
+[
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.example.serialreaderhelper.app-main-30:/mipmap-xhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-xxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-xxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-hdpi_ic_launcher_background.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-hdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.serialreaderhelper.app-main-30:/mipmap-xhdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-xhdpi_ic_launcher_background.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-xhdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.example.serialreaderhelper.app-main-30:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-mdpi_ic_launcher_background.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-mdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-anydpi-v21_ic_launcher_background.xml.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-anydpi-v21/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-xhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-hdpi_ic_launcher_foreground.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-hdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.serialreaderhelper.app-main-30:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-xxhdpi_ic_launcher_background.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-xxhdpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-anydpi-v24_ic_launcher_foreground.xml.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-anydpi-v24/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-mdpi_ic_launcher_foreground.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-mdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "C:\\Users\\32900\\.gradle\\daemon\\8.11.1\\com.example.serialreaderhelper.app-merged_res-28:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\32900\\.gradle\\daemon\\8.11.1\\com.example.serialreaderhelper.app-main-30:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-ldpi_ic_launcher_background.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-ldpi/ic_launcher_background.png"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-xxxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/mipmap-xhdpi_icon_wifi.png.flat",
+        "source": "com.example.serialreaderhelper.app-main-30:/mipmap-xhdpi/icon_wifi.png"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-ldpi_ic_launcher_foreground.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-ldpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.example.serialreaderhelper.app-merged_res-28:/drawable-xxxhdpi_ic_launcher_background.png.flat",
+        "source": "com.example.serialreaderhelper.app-pngs-24:/drawable-xxxhdpi/ic_launcher_background.png"
+    }
+]
