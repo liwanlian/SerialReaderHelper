@@ -24,6 +24,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int MSG_UPDATE_CARD_STATUS = 1;
     private static final int MSG_UPDATE_CARD_NUMBER = 2;
     private static final int MSG_ERROR = 3;
+    private static final int MSG_TIMEOUT = 4;
 
     private Handler mHandler = new Handler() {
         @Override
@@ -39,6 +40,16 @@ public class MainActivity extends AppCompatActivity {
                     break;
                 case MSG_ERROR:
                     Toast.makeText(MainActivity.this, (String) msg.obj, Toast.LENGTH_SHORT).show();
+                    break;
+                case MSG_TIMEOUT:
+                    tvCardStatus.setText("等待卡片...");
+                    // 超时后可以重新发送命令或做其他处理
+                    if (isReading && sendStatus == 0) {
+                        // 重新发送打开卡射频指令
+                        byte[] openRfCmd = ByteUtil.hexStringToBytes("55aa0300F1000200");
+                        Log.e("lll", "超时后重新发送打开卡射频指令");
+                        mSerialHelper.send(openRfCmd);
+                    }
                     break;
             }
         }
@@ -69,7 +80,17 @@ public class MainActivity extends AppCompatActivity {
                 // 解析收到的数据
                 parseResponse(hexString);
             }
+            
+            @Override
+            protected void onTimeout() {
+                Log.e("lll", "串口通信超时");
+                mHandler.sendEmptyMessage(MSG_TIMEOUT);
+            }
         };
+        
+        // 设置默认超时时间为3秒
+        mSerialHelper.setTimeoutMillis(3000);
+        mSerialHelper.setTimeoutEnabled(true);
     }
 
     private void setListeners() {
@@ -97,6 +118,7 @@ public class MainActivity extends AppCompatActivity {
             isReading = true;
             btnStartRead.setEnabled(false);
             btnStopRead.setEnabled(true);
+            tvCardStatus.setText("等待卡片...");
 
             // 开始读取卡片
             new Thread(new Runnable() {
@@ -105,19 +127,17 @@ public class MainActivity extends AppCompatActivity {
                     while (isReading) {
                         try {
                             if (sendStatus == -1) {
-                                // 1. 发送打开卡射频指令
+//                                // 1. 发送打开卡射频指令
                                 byte[] openRfCmd = ByteUtil.hexStringToBytes("55aa0300F1000200");
-                                Log.e("lll", "发送打开卡射频指令: " + ByteUtil.bytesToHexString(openRfCmd, openRfCmd.length));
+//                                Log.e("lll", "发送打开卡射频指令: " + ByteUtil.bytesToHexString(openRfCmd, openRfCmd.length));
                                 mSerialHelper.send(openRfCmd);
+//                                mSerialHelper.send(openRfCmd);
+                                mSerialHelper.resetTimeout(); // 重置超时计时器
                                 sendStatus = 0;
                             }
 
-
-                            // 等待响应
-//                            Thread.sleep(100);
-
-                            // 延时继续下一次读取
-//                            Thread.sleep(1000);
+                            // 短暂休眠避免CPU占用过高
+//                            Thread.sleep(200);
                         } catch (Exception e) {
                             e.printStackTrace();
                             mHandler.obtainMessage(MSG_ERROR, "读取卡片出错: " + e.getMessage()).sendToTarget();
@@ -143,11 +163,11 @@ public class MainActivity extends AppCompatActivity {
 
         tvCardStatus.setText("停止读取");
         tvCardNumber.setText("- - - - - - - -");
+        sendStatus = -1;
     }
 
     private void parseResponse(String hexString) {
         if (TextUtils.isEmpty(hexString) || !hexString.startsWith("55AA")) {
-            sendStatus = -1;
             return;
         }
 
@@ -156,6 +176,7 @@ public class MainActivity extends AppCompatActivity {
         if (hexString.length() >= commandPos + 2) {
             String command = hexString.substring(commandPos, commandPos + 2);
             Log.e("lll", "指令类型: " + command);
+            mSerialHelper.resetTimeout(); // 收到响应后重置超时计时器
             switch (command) {
                 case "F1": // 打开卡射频响应
                     parseOpenRfResponse(hexString);
@@ -177,7 +198,7 @@ public class MainActivity extends AppCompatActivity {
             Log.e("lll", "状态: " + status);
             if ("01".equals(status)) {
                 // 无卡
-                mHandler.obtainMessage(MSG_UPDATE_CARD_STATUS, "无卡").sendToTarget();
+                mHandler.obtainMessage(MSG_UPDATE_CARD_STATUS, "等待卡片...").sendToTarget();
                 sendStatus = -1;
                 try {
                     Thread.sleep(200);
@@ -185,11 +206,12 @@ public class MainActivity extends AppCompatActivity {
                     e.printStackTrace();
                 }
             } else if ("00".equals(status)) { // 有卡，长度至少为46
-                mHandler.obtainMessage(MSG_UPDATE_CARD_STATUS, "有卡").sendToTarget();
+                mHandler.obtainMessage(MSG_UPDATE_CARD_STATUS, "检测到卡片").sendToTarget();
                 // 发送获取卡号指令
                 try {
                     byte[] getCardCmd = ByteUtil.hexStringToBytes("55aa0800F30002FFCA00000000");
                     mSerialHelper.send(getCardCmd);
+                    mSerialHelper.resetTimeout(); // 发送新命令后重置超时计时器
                     Log.e("lll", "发送获取卡号指令: " + ByteUtil.bytesToHexString(getCardCmd, getCardCmd.length));
                 } catch (Exception e) {
                     e.printStackTrace();

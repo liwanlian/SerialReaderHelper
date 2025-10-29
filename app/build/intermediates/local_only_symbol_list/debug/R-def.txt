@@ -15,5 +15,4 @@ id tv_card_status
 layout activity_main
 mipmap ic_launcher
 mipmap ic_launcher_round
-mipmap icon_wifi
 style Theme.MaterialComponents.DayNight.NoActionBar
