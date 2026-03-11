@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.Message;
 import android.text.TextUtils;
 import android.util.Log;
@@ -26,7 +27,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int MSG_ERROR = 3;
     private static final int MSG_TIMEOUT = 4;
 
-    private Handler mHandler = new Handler() {
+    private Handler mHandler = new Handler(Looper.getMainLooper()) {
         @Override
         public void handleMessage(Message msg) {
             super.handleMessage(msg);
@@ -51,6 +52,7 @@ public class MainActivity extends AppCompatActivity {
                         mSerialHelper.send(openRfCmd);
                     }
                     break;
+                default:break;
             }
         }
     };

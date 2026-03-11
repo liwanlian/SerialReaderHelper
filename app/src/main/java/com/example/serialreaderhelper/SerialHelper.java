@@ -27,8 +27,12 @@ public abstract class SerialHelper {
     private TimeoutThread timeoutThread = null;
     private boolean isTimeoutEnabled = true;
 
+//    public SerialHelper() {
+//        this("/dev/ttyS0", 115200);
+//    }
+
     public SerialHelper() {
-        this("/dev/ttyS0", 115200);
+        this("/dev/ttyS3", 115200);
     }
 
     public SerialHelper(String sPort, int iBaudRate) {
